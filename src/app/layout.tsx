@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
-import { Unbounded, Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", weight: ["700", "900"] });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
+// Fontes dentro do projeto (OFL, via Fontsource): o build não depende do Google Fonts,
+// que às vezes falha no GitHub Actions ("An error occurred in next/font").
+const unbounded = localFont({
+  src: "./fonts/unbounded-latin-var.woff2",
+  variable: "--font-unbounded",
+  weight: "200 900",
+  display: "swap",
+});
+const instrument = localFont({
+  src: "./fonts/instrument-sans-latin-var.woff2",
+  variable: "--font-instrument",
+  weight: "400 700",
+  display: "swap",
+});
 
 // Endereço público do site, usado nas imagens de compartilhamento (WhatsApp, redes sociais).
 // Ao migrar para o domínio próprio, defina NEXT_PUBLIC_SITE_URL=https://arnenergia.com
