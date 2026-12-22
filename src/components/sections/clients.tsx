@@ -64,7 +64,7 @@ export function Clients() {
     ].filter(Boolean) as string[][]);
 
   return (
-    <section id="clientes" className="bg-white py-20 text-slate-900">
+    <section id="clientes" className="bg-paper py-10 text-slate-900">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl font-black md:text-4xl">
           Quem já economiza com a ARN
