@@ -8,7 +8,7 @@ const ICONS: Record<ServiceIcon, typeof Zap> = { Zap, BatteryCharging, Wheat, Wr
 
 export function Services() {
   return (
-    <section id="servicos" className="bg-brand pb-20 pt-4">
+    <section id="servicos" className="bg-brand py-20">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="max-w-3xl text-balance font-display text-3xl font-black text-white md:text-4xl">
           Soluções completas em energia e engenharia elétrica

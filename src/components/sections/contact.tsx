@@ -11,10 +11,8 @@ export function Contact() {
     { icon: MessageCircle, title: "WhatsApp", label: whatsappLabel, href: whatsappUrl() },
   ];
   return (
-    <section id="contato" className="bg-paper text-slate-900">
-      {/* Emenda: azul do formulário → fundo claro */}
-      <div aria-hidden className="h-24 bg-gradient-to-b from-navy-950 to-paper" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-2">
+    <section id="contato" className="bg-paper py-20 text-slate-900">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-3xl font-black text-navy-900 md:text-4xl">Fale com a gente</h2>
           <ul className="mt-8 grid gap-4">

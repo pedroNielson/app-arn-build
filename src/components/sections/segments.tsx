@@ -4,10 +4,8 @@ import { segments } from "@/lib/site";
 
 export function Segments() {
   return (
-    <section aria-labelledby="segmentos" className="bg-paper text-slate-900">
-      {/* Emenda: azul do Sobre nós → fundo claro */}
-      <div aria-hidden className="h-24 bg-gradient-to-b from-navy-900 to-paper" />
-      <div className="mx-auto max-w-6xl px-5 pb-20">
+    <section aria-labelledby="segmentos" className="bg-paper py-20 text-slate-900">
+      <div className="mx-auto max-w-6xl px-5">
         <h2 id="segmentos" className="font-display text-3xl font-black md:text-4xl">Energia solar para cada perfil</h2>
         <Reveal as="ul" className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {segments.map((s) => (
@@ -23,8 +21,6 @@ export function Segments() {
           ))}
         </Reveal>
       </div>
-      {/* Emenda: fundo claro → laranja dos Serviços */}
-      <div aria-hidden className="h-24 bg-gradient-to-b from-paper to-brand" />
     </section>
   );
 }
