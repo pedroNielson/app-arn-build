@@ -10,6 +10,7 @@ import { Projects } from "@/components/sections/projects";
 import { QuoteForm } from "@/components/sections/quote-form";
 import { Contact } from "@/components/sections/contact";
 import { Clients } from "@/components/sections/clients";
+import { Reviews } from "@/components/sections/reviews";
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
         <Municipalities />
         <Projects />
         <Clients />
+        <Reviews />
         <QuoteForm />
         <Contact />
       </main>

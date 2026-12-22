@@ -33,7 +33,7 @@ export function Projects() {
     .sort((a, b) => b[sort] - a[sort]);
 
   return (
-    <section id="projetos" className="bg-paper py-20 text-slate-900">
+    <section id="projetos" className="bg-paper pt-20 pb-10 text-slate-900">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl font-black md:text-4xl">
           Projetos realizados

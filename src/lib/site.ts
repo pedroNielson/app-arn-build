@@ -382,3 +382,18 @@ export const clients: Client[] = [
   { name: "iGUi", logo: "/images/clients/igui.webp" },
   { name: "Kron Engenharia", logo: "/images/clients/kron-engenharia.webp" },
 ];
+
+/**
+ * Avaliações do Google (texto copiado do perfil da ARN no Google Maps).
+ * Nomes abreviados para preservar os clientes. Atualize rating e count quando houver novas avaliações.
+ */
+export const googleReviews = {
+  url: "https://maps.app.goo.gl/VTPJBN8dGirvhaon9",
+  rating: 5,
+  count: 5, // TODO (ARN): confirmar o total de avaliações no perfil do Google
+  items: [
+    { name: "Ana Maria T.", text: "Melhor atendimento e prestação de serviço. Muito atencioso e profissional. Nota 1000." },
+    { name: "Fernanda O.", text: "Recomendo! Equipe muito atenciosa. Tiraram todas as minhas dúvidas e me entregaram um sistema com projeto e instalação impecável." },
+    { name: "Rafael M.", text: "Excelente empresa. Recomendo!" },
+  ],
+};
