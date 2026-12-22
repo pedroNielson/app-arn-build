@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem; /* altura do cabeçalho fixo + folga */
 }
 body {
   background: var(--color-navy-950);

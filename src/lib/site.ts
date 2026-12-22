@@ -2,79 +2,145 @@ export const site = {
   name: "ARN Soluções Energéticas",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "5562996934200",
   email: "contato@arnenergia.com",
-  address: "R. 103, 105 - St. Sul, Goiânia - GO",
+  address: "Rua 103, nº 105 – Setor Sul, Goiânia – GO",
+  cnpj: "33.748.150/0001-37",
   instagram: "https://www.instagram.com/arnenergiasolar/",
   linkedin:
     "https://www.linkedin.com/company/arn-solu%C3%A7%C3%B5es-energ%C3%A9ticas/",
 };
 
+/** (62) 99693-4200 a partir do número internacional */
+export const whatsappLabel = site.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+
 export const whatsappUrl = (msg = "Olá, tudo bem? Gostaria de um orçamento.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-export const nav = [
+export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+
+export const nav: NavItem[] = [
   { label: "Sobre nós", href: "#sobre" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Municípios", href: "#municipios" },
+  {
+    label: "Serviços",
+    href: "#servicos",
+    children: [
+      { label: "Projetos fotovoltaicos", href: "#servicos-solar" },
+      { label: "Redes aéreas e subterrâneas", href: "#servico-redes" },
+      { label: "Subestações", href: "#servico-subestacoes" },
+      { label: "Engenharia do proprietário", href: "#municipios" },
+      { label: "Eficiência energética", href: "#servico-eficiencia" },
+    ],
+  },
   { label: "Projetos", href: "#projetos" },
   { label: "Contato", href: "#contato" },
 ];
 
-export const services = [
+export const aboutPillars = [
   {
-    title: "Sistema On Grid",
-    desc: "Sistema conectado à rede elétrica. Reduza a conta de luz com créditos de energia junto à concessionária.",
-    tag: "Residencial e comercial",
-    icon: "Zap",
+    title: "Atendimento consultivo",
+    desc: "Entendemos seu consumo, seu imóvel e seus objetivos antes de propor qualquer sistema.",
+    icon: "Handshake",
   },
   {
-    title: "Sistema Híbrido",
-    desc: "Geração solar com baterias: energia garantida mesmo em quedas da rede.",
-    tag: "Mais indicado",
-    icon: "BatteryCharging",
-    featured: true,
+    title: "Qualidade de projeto",
+    desc: "Projetos seguindo as normas técnicas, como NT 44, NBR 5410 e NBR 17193, sempre visando as boas práticas e a atenção a cada detalhe da infraestrutura, buscando robustez e confiança em nossos projetos.",
+    icon: "ShieldCheck",
   },
   {
-    title: "Eficiência Energética",
-    desc: "Estudo e implantação de projetos que otimizam o consumo e reduzem custos operacionais.",
-    tag: "Empresas e municípios",
-    icon: "Sprout",
-  },
-  {
-    title: "Setor Rural e Agronegócio",
-    desc: "Projetos para fazendas, silos, galpões e irrigação, pensados para o retorno no campo.",
-    tag: "Agronegócio",
-    icon: "Wheat",
-  },
-  {
-    title: "Operação e Manutenção",
-    desc: "Monitoramento remoto e manutenção preventiva e corretiva de usinas.",
-    tag: "Pós-instalação",
-    icon: "Wrench",
-  },
-  {
-    title: "Projetos Especiais",
-    desc: "Usinas de grande porte, sistemas off-grid e soluções para demandas industriais.",
-    tag: "Indústria",
-    icon: "Factory",
+    title: "Os melhores equipamentos",
+    desc: "Buscamos sempre empregar os principais fabricantes do mundo em nossos projetos, visando robustez, confiança e durabilidade.",
+    icon: "Award",
   },
 ] as const;
 
-export const municipalSteps = [
+export type ServiceIcon =
+  | "Zap" | "BatteryCharging" | "Wheat" | "Wrench"
+  | "UtilityPole" | "Factory" | "ClipboardCheck" | "Gauge";
+
+export type Service = { id: string; title: string; desc: string; tag: string; icon: ServiceIcon; featured?: boolean };
+
+export const serviceGroups: { id: string; title: string; items: Service[] }[] = [
   {
-    title: "Levantamento e diagnóstico",
-    desc: "Análise das contas de energia de todos os equipamentos públicos para identificar o potencial de economia.",
+    id: "servicos-solar",
+    title: "Energia solar",
+    items: [
+      {
+        id: "servico-ongrid",
+        title: "Sistema On-grid",
+        desc: "Conectado à rede elétrica. Reduza a sua conta de luz através da compensação de energia.",
+        tag: "Residencial, comercial e industrial",
+        icon: "Zap",
+      },
+      {
+        id: "servico-hibrido",
+        title: "Sistema Híbrido",
+        desc: "Geração solar com baterias. Além de garantir energia quando a rede cai, as baterias aproveitam melhor a sua geração e reduzem a exposição a novos encargos e cobranças.",
+        tag: "A melhor solução atualmente",
+        icon: "BatteryCharging",
+        featured: true,
+      },
+      {
+        id: "servico-rural",
+        title: "Rural e Agronegócio",
+        desc: "Projetos para fazendas, irrigação, granjas, silos e galpões. Soluções de BESS (armazenamento de energia).",
+        tag: "Agronegócio",
+        icon: "Wheat",
+      },
+      {
+        id: "servico-om",
+        title: "Operação e Manutenção",
+        desc: "Monitoramento remoto, limpeza e manutenção preventiva e corretiva de sistemas e usinas.",
+        tag: "Pós-instalação",
+        icon: "Wrench",
+      },
+    ],
   },
   {
-    title: "Projetos técnicos completos",
-    desc: "Projetos para escolas, UBS, câmaras, iluminação pública e demais equipamentos.",
-  },
-  {
-    title: "Homologação junto à Equatorial",
-    desc: "Acompanhamos o processo até a conexão com a rede da concessionária.",
+    id: "servicos-engenharia",
+    title: "Engenharia elétrica",
+    items: [
+      {
+        id: "servico-redes",
+        title: "Redes aéreas e subterrâneas",
+        desc: "Projeto, aprovação junto à Equatorial e execução de redes de distribuição para loteamentos, condomínios e empreendimentos.",
+        tag: "Projeto e execução",
+        icon: "UtilityPole",
+      },
+      {
+        id: "servico-subestacoes",
+        title: "Subestações",
+        desc: "Projeto e montagem de subestações e entradas em média tensão para indústrias, agronegócio e usinas solares.",
+        tag: "Média tensão",
+        icon: "Factory",
+      },
+      {
+        id: "servico-proprietario",
+        title: "Engenharia do Proprietário",
+        desc: "Especificações técnicas, termos de referência e fiscalização de obras para prefeituras, empresas e investidores.",
+        tag: "Consultoria técnica",
+        icon: "ClipboardCheck",
+      },
+      {
+        id: "servico-eficiencia",
+        title: "Eficiência Energética",
+        desc: "Estudos de consumo, enquadramento tarifário e projetos que reduzem custos operacionais.",
+        tag: "Empresas e órgãos públicos",
+        icon: "Gauge",
+      },
+    ],
   },
 ];
 
-export const municipalEquipment = [
+// TODO (ARN): o documento trouxe só os títulos das etapas; revisar as descrições.
+export const municipalSteps = [
+  { title: "Diagnóstico", desc: "Levantamento das contas de energia e dos prédios públicos para identificar onde está o maior potencial de economia." },
+  { title: "Projeto e termo de referência", desc: "Projeto técnico e especificações completas para que a licitação descreva exatamente o que o município precisa." },
+  { title: "Apoio à contratação", desc: "Suporte técnico na análise das propostas e na escolha da empresa executora." },
+  { title: "Fiscalização da obra", desc: "Acompanhamento em campo para garantir que materiais e execução sigam o projeto e as normas." },
+  { title: "Homologação e recebimento", desc: "Conexão junto à Equatorial e conferência final antes de o município receber a obra." },
+  { title: "Acompanhamento da geração", desc: "Monitoramento dos resultados para confirmar que o sistema entrega a economia prevista." },
+];
+
+export const municipalPlaces = [
   "Escolas municipais e estaduais",
   "Unidades Básicas de Saúde (UBS)",
   "Câmaras municipais e prefeituras",
@@ -83,11 +149,12 @@ export const municipalEquipment = [
   "Sistemas de abastecimento d'água",
 ];
 
-export type ProjectCategory = "Comercial" | "Residencial" | "Rural" | "Usina";
+export type ProjectCategory = "Comercial" | "Residencial" | "Rural";
 
 /**
  * Valores numéricos para permitir ordenação.
  * kwp em kWp · generation em kWh/mês · savings em R$/mês · panelW = potência de cada painel (W).
+ * Sem panelW, o card calcula a potência do painel a partir de kWp ÷ painéis.
  */
 export type Project = {
   title: string;
@@ -175,7 +242,7 @@ export const projects: Project[] = [
   },
   {
     title: "Usina Caicó 1",
-    category: "Usina",
+    category: "Residencial",
     city: "Goiânia - GO",
     kwp: 31.86,
     panels: 59,
@@ -186,7 +253,7 @@ export const projects: Project[] = [
   // Projetos novos (fotos associadas na ordem; revisar se necessário)
   {
     title: "Usina Araguapaz",
-    category: "Usina",
+    category: "Rural",
     city: "Araguapaz - GO",
     kwp: 52.92,
     panels: 98,
@@ -284,13 +351,13 @@ export const segments = [
   },
   {
     title: "Agronegócio",
-    desc: "Lazer, pecuária e agricultura",
+    desc: "Fazendas, irrigação, pecuária e agricultura",
     image: "/images/segments/agronegocio.webp",
     alt: "Estrutura de painéis solares em área rural",
   },
   {
     title: "Indústrias",
-    desc: "De todos os portes",
+    desc: "Galpões, fábricas e alto consumo",
     image: "/images/segments/industrias.webp",
     alt: "Painéis solares instalados em estrutura industrial",
   },

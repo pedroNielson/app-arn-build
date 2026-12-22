@@ -33,7 +33,7 @@ export function QuoteForm() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/90 via-navy-950/75 to-navy-950/60" />
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div className="text-white">
-          <h2 className="font-display text-3xl font-black md:text-5xl">Solicite seu orçamento agora</h2>
+          <h2 className="font-display text-3xl font-black md:text-5xl">Peça seu orçamento agora</h2>
           <p className="mt-4 max-w-md text-lg text-white/90">Preencha o formulário e nossa equipe entra em contato em até 24 horas com uma proposta personalizada.</p>
           <ul className="mt-8 grid gap-3">
             {perks.map((p) => <li key={p} className="flex items-center gap-3"><Check className="size-5 rounded-full bg-brand p-1" aria-hidden />{p}</li>)}
@@ -66,7 +66,7 @@ export function QuoteForm() {
               </div>
               <Field label="Cidade" name="cidade" required placeholder="Ex: Goiânia, Anápolis, Aparecida" />
               <Button type="submit" disabled={status === "sending"} size="lg">
-                {status === "sending" ? "Enviando..." : "Solicitar orçamento gratuito"}
+                {status === "sending" ? "Enviando..." : "Pedir orçamento gratuito"}
               </Button>
               {status === "error" && <p role="alert" className="text-sm text-red-600">Não foi possível enviar. Confira os dados e tente novamente.</p>}
               <p className="text-xs text-slate-500">Seus dados são confidenciais e não são compartilhados.</p>

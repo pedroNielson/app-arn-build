@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
+import { Segments } from "@/components/sections/segments";
 import { Services } from "@/components/sections/services";
 import { Municipalities } from "@/components/sections/municipalities";
 import { Projects } from "@/components/sections/projects";
@@ -14,9 +15,10 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      <main id="top">
         <Hero />
         <About />
+        <Segments />
         <Services />
         <Municipalities />
         <Projects />

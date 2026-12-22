@@ -6,13 +6,7 @@ import { Button } from "@/components/ui/button";
 import { projects, type Project, type ProjectCategory } from "@/lib/site";
 import { brl, cn } from "@/lib/utils";
 
-const filters = [
-  "Todos",
-  "Comercial",
-  "Residencial",
-  "Rural",
-  "Usina",
-] as const;
+const filters = ["Todos", "Comercial", "Residencial", "Rural"] as const;
 const sorts = {
   kwp: "Potência",
   generation: "Geração esperada",
@@ -42,7 +36,7 @@ export function Projects() {
     <section id="projetos" className="bg-paper py-20 text-slate-900">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl font-black md:text-4xl">
-          Alguns de nossos cases
+          Projetos realizados
         </h2>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
@@ -89,21 +83,21 @@ export function Projects() {
           </label>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* flex-wrap + justify-center: o card que sobra na última linha fica centralizado */}
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
           {list.slice(0, visible).map((p) => {
+            // Sem panelW informado, a potência do painel sai de kWp ÷ quantidade de painéis
+            const panelW = p.panelW ?? Math.round((p.kwp * 1000) / p.panels);
             const specs = [
               [`${num(p.kwp, 2)} kWp`, "Potência"],
-              [
-                `${p.panels} painéis`,
-                p.panelW ? `de ${p.panelW} W` : "Instalados",
-              ],
+              [`${p.panels} painéis`, `de ${panelW} W`],
               [brl(p.savings), "Economia/mês"],
               [`${num(p.generation)} kWh`, "Geração/mês"],
             ];
             return (
               <article
                 key={p.image}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
+                className="w-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
               >
                 <div className="relative aspect-[16/10]">
                   <Image
