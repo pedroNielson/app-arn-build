@@ -77,9 +77,9 @@ export function Reviews() {
         </div>
       </div>
 
-      {/* 4 cópias para o laço ficar contínuo em telas largas (a animação anda 50%) */}
+      {/* 4 cópias para o laço ficar contínuo em telas largas (a animação anda 50%). Sentido invertido em relação à faixa de clientes. */}
       <div className="mt-10 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
-        <div className="flex w-max animate-marquee [animation-duration:70s] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee [animation-direction:reverse] [animation-duration:95s] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
           {[0, 1, 2, 3].map(volta)}
         </div>
       </div>
