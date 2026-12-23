@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Award, Handshake, ShieldCheck } from "lucide-react";
+import { MessagesSquare, Ruler, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { aboutPillars } from "@/lib/site";
 
-const ICONS = { Handshake, ShieldCheck, Award } as const;
+const ICONS = { MessagesSquare, Ruler, ShieldCheck } as const;
 
 export function About() {
   return (
@@ -34,6 +34,7 @@ export function About() {
               </p>
             </div>
           </div>
+          {/* TODO (ARN): trocar por foto real do Ariel em obra (mesmo arquivo /images/about.webp, formato quadrado) */}
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <Image src="/images/about.webp" alt="Engenheiro da ARN conferindo painéis solares" fill sizes="(min-width:768px) 560px, 100vw" className="object-cover object-[30%_50%]" />
           </div>

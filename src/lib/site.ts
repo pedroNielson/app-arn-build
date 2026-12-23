@@ -38,23 +38,23 @@ export const aboutPillars = [
   {
     title: "Atendimento consultivo",
     desc: "Entendemos seu consumo, seu imóvel e seus objetivos antes de propor qualquer sistema.",
-    icon: "Handshake",
+    icon: "MessagesSquare",
   },
   {
     title: "Qualidade de projeto",
     desc: "Projetos seguindo as normas técnicas, como NT 44, NBR 5410 e NBR 17193, sempre visando as boas práticas e a atenção a cada detalhe da infraestrutura, buscando robustez e confiança em nossos projetos.",
-    icon: "ShieldCheck",
+    icon: "Ruler",
   },
   {
     title: "Os melhores equipamentos",
     desc: "Buscamos sempre empregar os principais fabricantes do mundo em nossos projetos, visando robustez, confiança e durabilidade.",
-    icon: "Award",
+    icon: "ShieldCheck",
   },
 ] as const;
 
 export type ServiceIcon =
   | "Zap" | "BatteryCharging" | "Wheat" | "Wrench"
-  | "UtilityPole" | "Factory" | "ClipboardCheck" | "Gauge";
+  | "UtilityPole" | "Cable" | "ClipboardCheck" | "Sprout";
 
 export type Service = { id: string; title: string; desc: string; tag: string; icon: ServiceIcon; featured?: boolean };
 
@@ -110,7 +110,7 @@ export const serviceGroups: { id: string; title: string; items: Service[] }[] = 
         title: "Subestações",
         desc: "Projeto e montagem de subestações e entradas em média tensão para indústrias, agronegócio e usinas solares.",
         tag: "Média tensão",
-        icon: "Factory",
+        icon: "Cable",
       },
       {
         id: "servico-proprietario",
@@ -124,20 +124,19 @@ export const serviceGroups: { id: string; title: string; items: Service[] }[] = 
         title: "Eficiência Energética",
         desc: "Estudos de consumo, enquadramento tarifário e projetos que reduzem custos operacionais.",
         tag: "Empresas e órgãos públicos",
-        icon: "Gauge",
+        icon: "Sprout",
       },
     ],
   },
 ];
 
-// TODO (ARN): o documento trouxe só os títulos das etapas; revisar as descrições.
 export const municipalSteps = [
-  { title: "Diagnóstico", desc: "Levantamento das contas de energia e dos prédios públicos para identificar onde está o maior potencial de economia." },
-  { title: "Projeto e termo de referência", desc: "Projeto técnico e especificações completas para que a licitação descreva exatamente o que o município precisa." },
-  { title: "Apoio à contratação", desc: "Suporte técnico na análise das propostas e na escolha da empresa executora." },
-  { title: "Fiscalização da obra", desc: "Acompanhamento em campo para garantir que materiais e execução sigam o projeto e as normas." },
-  { title: "Homologação e recebimento", desc: "Conexão junto à Equatorial e conferência final antes de o município receber a obra." },
-  { title: "Acompanhamento da geração", desc: "Monitoramento dos resultados para confirmar que o sistema entrega a economia prevista." },
+  { title: "Diagnóstico", desc: "Levantamento das contas e unidades consumidoras do município e cálculo do potencial de economia." },
+  { title: "Projeto e termo de referência", desc: "Projeto básico e executivo, orçamento de referência e especificações técnicas para a licitação." },
+  { title: "Apoio à contratação", desc: "Análise técnica das propostas e respostas a questionamentos durante o processo licitatório." },
+  { title: "Fiscalização da obra", desc: "Acompanhamento da execução, medições e conferência dos equipamentos instalados." },
+  { title: "Homologação e recebimento", desc: "Aprovação junto à Equatorial, comissionamento e recebimento da obra." },
+  { title: "Acompanhamento da geração", desc: "Relatórios periódicos para conferir se a economia prevista está acontecendo." },
 ];
 
 export const municipalPlaces = [
@@ -390,7 +389,8 @@ export const clients: Client[] = [
 export const googleReviews = {
   url: "https://maps.app.goo.gl/VTPJBN8dGirvhaon9",
   rating: 5,
-  count: 5, // TODO (ARN): confirmar o total de avaliações no perfil do Google
+  count: 5, // atualizar quando o número de avaliações no Google mudar
+  // Para incluir uma avaliação nova, copie uma linha e cole o nome (abreviado) e o texto exato.
   items: [
     { name: "Ana Maria T.", text: "Melhor atendimento e prestação de serviço. Muito atencioso e profissional. Nota 1000." },
     { name: "Fernanda O.", text: "Recomendo! Equipe muito atenciosa. Tiraram todas as minhas dúvidas e me entregaram um sistema com projeto e instalação impecável." },

@@ -1,10 +1,10 @@
-import { BatteryCharging, ClipboardCheck, Factory, Gauge, UtilityPole, Wheat, Wrench, Zap } from "lucide-react";
+import { BatteryCharging, Cable, ClipboardCheck, Sprout, UtilityPole, Wheat, Wrench, Zap } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { serviceGroups, type ServiceIcon } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 // Importação explícita: `import * as Icons` levaria a biblioteca inteira de ícones para o navegador.
-const ICONS: Record<ServiceIcon, typeof Zap> = { Zap, BatteryCharging, Wheat, Wrench, UtilityPole, Factory, ClipboardCheck, Gauge };
+const ICONS: Record<ServiceIcon, typeof Zap> = { Zap, BatteryCharging, Wheat, Wrench, UtilityPole, Cable, ClipboardCheck, Sprout };
 
 export function Services() {
   return (
